@@ -13,6 +13,7 @@ The fonts in `docs/assets/fonts/` (Nunito, IBM Plex Serif, IBM Plex Mono) are un
 | `docs/` | The page GitHub Pages serves (Pages source: branch `main`, folder `/docs`). |
 | `docs/index.html`, `docs/assets/site.css`, `site.js` | The page, its styles, and the form and film behaviour. |
 | `docs/assets/config.js` | The address the form is sent to. |
+| `docs/staging/index.html` | Public entrance that sends invited testers to the Cloudflare-protected preview at `staging.robotutor.ai`. |
 | `worker/` | The Cloudflare Worker that receives the form and stores each entry. Not served by Pages. |
 
 ## Decisions (Cameron Weller, 2026-11-18)
@@ -67,6 +68,8 @@ cd worker && npx wrangler d1 execute robotutor-interest --local --file schema.sq
 ## Changing the page
 
 Edit the files in `docs/` and push to `main`; GitHub Pages republishes within a minute or two.
+
+The preview entrance uses a fixed destination and works with JavaScript disabled. Manage invitations in the private staging access policy. The interest form collects email addresses for return announcements only.
 
 ## The film
 

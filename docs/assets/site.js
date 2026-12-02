@@ -7,6 +7,8 @@
 	const emailError = document.getElementById('email-error');
 	const status = document.getElementById('form-status');
 	const button = form.querySelector('button');
+	// With scripts on, the inline error can point the visitor back to the email field.
+	form.noValidate = true;
 	const FAILED = 'That did not go through. Please try again, or write to support@robotutor.ai.';
 
 	const showThanks = () => {
