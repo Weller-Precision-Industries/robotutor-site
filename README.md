@@ -69,7 +69,11 @@ cd worker && npx wrangler d1 execute robotutor-interest --local --file schema.sq
 
 Edit the files in `docs/` and push to `main`; GitHub Pages republishes within a minute or two.
 
-The interest form collects email addresses for return announcements only.
+The public form asks adults for an email address for the return announcement. The Worker still accepts an optional name from older clients.
+
+### Check the visitor journey
+
+Run `npm ci`, install the test browser with `npx playwright install chromium`, and run `npm test`. To use an installed Chrome instead, set `CHROME_PATH` to its executable. The suite uses local page files and fictional form submissions.
 
 ## The film
 

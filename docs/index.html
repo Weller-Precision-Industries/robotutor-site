@@ -46,7 +46,7 @@
 		<main>
 			<section class="hero" aria-labelledby="title">
 				<picture class="hero-art">
-					<source media="(max-width: 860px)" srcset="assets/robot-tall.jpg" width="960" height="1200" />
+					<source media="(max-width: 72rem)" srcset="assets/robot-tall.jpg" width="960" height="1200" />
 					<img
 						src="assets/robot.jpg"
 						width="2400"
@@ -62,15 +62,9 @@
 						<text y="99.5" font-weight="700" font-size="52" letter-spacing="1" fill="#171b26" aria-hidden="true"><tspan x="133">obotutor</tspan></text>
 					</svg>
 					<p class="kick">The private tutor</p>
-					<h1 id="title">Robotutor is paused for now.</h1>
-					<p class="lede">
-						The AI tutor that works with one student at a time is taking a break. Leave your email and we will write
-						to you when it returns.
-					</p>
-
-					<nav class="hero-links" aria-label="Explore Robotutor">
-						<a href="#film-title">Watch the film</a>
-					</nav>
+					<h1 id="title">Work through a problem with Luna.</h1>
+					<p class="lede">Luna is Robotutor’s one-to-one AI tutor. She uses your reasoning to choose the next question.</p>
+					<p class="availability">Public lessons are paused. <a href="#interest">Get a return notice</a>.</p>
 
 					<form
 						id="interest"
@@ -79,7 +73,8 @@
 						action="https://interest.robotutor.ai/interest"
 						aria-labelledby="form-title"
 					>
-						<h2 id="form-title">Register your interest</h2>
+						<h2 id="form-title">When lessons return</h2>
+						<p id="eligibility" class="eligibility">This email list is for adults aged 18 or over.</p>
 
 						<div class="field">
 							<label for="email">Email</label>
@@ -93,14 +88,9 @@
 								spellcheck="false"
 								maxlength="254"
 								required
-								aria-describedby="email-error"
+								aria-describedby="eligibility"
 							/>
 							<p id="email-error" class="error" hidden>Enter an email address, for example name@example.com.</p>
-						</div>
-
-						<div class="field">
-							<label for="name">Name <span class="optional">(optional)</span></label>
-							<input id="name" name="name" type="text" autocomplete="name" maxlength="100" />
 						</div>
 
 						<!-- Left empty by people; filled by form-filling bots. The Worker drops any entry that fills it. -->
@@ -109,20 +99,22 @@
 							<input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
 						</div>
 
-						<button type="submit">Tell me when it returns</button>
+						<button type="submit">Email me when lessons return</button>
 						<p id="form-status" class="status" role="status" aria-live="polite"></p>
 
 						<p class="fine">
-							We keep your email, and your name if you give it, only to write to you about Robotutor's return. We do
-							not share them. To be removed from the list, write to
-							<a href="mailto:support@robotutor.ai">support@robotutor.ai</a>. This list is for people aged 18 or over.
+							We keep your email private and use it only for the return announcement. For help or removal, write to
+							<a href="mailto:support@robotutor.ai">support@robotutor.ai</a>.
 						</p>
 					</form>
 
 					<div id="thanks" class="thanks" tabindex="-1" hidden>
 						<h2>Thank you. You are on the list.</h2>
-						<p>We will write to you when Robotutor returns.</p>
+						<p>We’ll email you when public lessons return.</p>
 					</div>
+					<nav class="hero-links" aria-label="Explore Robotutor">
+						<a href="#film-title">Watch the one-minute film</a>
+					</nav>
 				</div>
 			</section>
 
@@ -142,14 +134,26 @@
 					>
 						<source src="assets/robotutor-private-tutor.mp4" type="video/mp4" />
 					</video>
-					<a id="film-cta" class="film-cta" href="#interest" hidden>Register your interest</a>
+					<a id="film-cta" class="film-cta" href="#interest" hidden>Get a return notice</a>
 				</div>
-				<p id="film-note" class="film-note">
-					A one-minute film with music and no narration. A small purple robot with a big square head works beside one
-					student at a desk: it asks, it listens, and it never loses patience, until the student can explain the
-					idea themselves.
-					<a href="#interest">Register your interest</a>
-				</p>
+				<p id="film-note" class="film-note">One minute, with music and no narration.</p>
+				<details class="film-description">
+					<summary>Read the film description</summary>
+					<p>Chalk touches a board. Titles say the AI already knows the answer and wants to know if you do. A small purple robot watches a student write in a notebook. The words on screen describe a tutor who asks and listens until the student can explain the idea.</p>
+					<p>The robot points to diagrams on a chalkboard. A sample biology lesson asks what stops when a plant gets bright light but no carbon dioxide. The robot points to the student’s explanation and asks what runs out while the plant still absorbs light.</p>
+					<p>The last card shows the robot with the Robotutor wordmark and invites viewers to register interest at robotutor.ai.</p>
+				</details>
+				<details class="lesson-example">
+					<summary>Read a sample exchange with Luna</summary>
+					<p>A borrowed bicycle comes back damaged. Luna asks what the facts tell us about fault.</p>
+					<dl>
+						<dt>Learner</dt>
+						<dd>We know the bicycle was damaged. That alone doesn’t tell us who caused it.</dd>
+						<dt>Luna</dt>
+						<dd>You’ve separated damage from fault. What fact would help you decide who was responsible?</dd>
+					</dl>
+				</details>
+				<p class="film-return"><a href="#interest">Get a return notice</a></p>
 			</section>
 		</main>
 
