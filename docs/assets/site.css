@@ -256,6 +256,27 @@ button[disabled] {
 	display: none !important;
 }
 
+.lesson-example {
+	margin: 1rem 0;
+	max-width: 36rem;
+}
+.lesson-example summary {
+	padding-block: .65rem;
+	color: var(--accent);
+	cursor: pointer;
+	font-weight: 700;
+}
+.lesson-example p, .lesson-example dl {
+	margin: .65rem 0;
+}
+.lesson-example dt {
+	margin-top: .6rem;
+	font-weight: 800;
+}
+.lesson-example dd {
+	margin: .15rem 0 .75rem;
+}
+
 /* Film */
 .film {
 	max-width: 68rem;
