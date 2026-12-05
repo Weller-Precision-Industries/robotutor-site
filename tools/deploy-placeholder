@@ -59,6 +59,7 @@ def main():
     with tempfile.TemporaryDirectory() as artifact:
         shutil.copy2(root / "docs/index.html", artifact)
         shutil.copytree(root / "docs/assets", Path(artifact) / "assets")
+        shutil.copytree(root / "docs/privacy", Path(artifact) / "privacy")
         subprocess.run(aws("amplifygen3", "deploy", "--app", APP, "--env", args.environment,
                            "--prebuilt", artifact), cwd=root, check=True)
 
