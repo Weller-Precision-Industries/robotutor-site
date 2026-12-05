@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Publish the existing static page while the AWS Free account plan is active."""
+
+import argparse
+from decimal import Decimal
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+APP = "robotutor-site"
+BUDGET = "Account-wide-USD-5-monthly"
+LIMIT = Decimal("5")
+REGION = "us-west-2"
+
+
+def aws(*args, region=REGION):
+    return ["aws", *args, "--profile", "robotutor-dev", "--region", region, "--no-cli-pager"]
+
+
+def read_json(*args):
+    return json.loads(subprocess.check_output(aws(*args, "--output", "json", region="us-east-1")))
+
+
+def check_budget(budget):
+    limit = budget["BudgetLimit"]
+    if (budget.get("HealthStatus", {}).get("Status") != "HEALTHY"
+        or limit["Unit"] != "USD" or Decimal(limit["Amount"]) > LIMIT
+        or budget["TimeUnit"] != "MONTHLY" or budget["BudgetType"] != "COST"
+        or budget.get("CostFilters") or budget.get("FilterExpression")
+        or budget.get("BillingViewArn")
+        or budget["CostTypes"]["IncludeCredit"] or budget["CostTypes"]["IncludeRefund"]):
+        raise SystemExit("Deployment stopped: the monthly account-wide budget could not be verified.")
+    spend = budget["CalculatedSpend"]
+    for key in ("ActualSpend", "ForecastedSpend"):
+        if key == "ForecastedSpend" and key not in spend:
+            continue  # AWS may have too little history to forecast a new account.
+        value = spend[key]
+        if value["Unit"] != "USD" or Decimal(value["Amount"]) >= Decimal(limit["Amount"]):
+            raise SystemExit(f"Deployment stopped: {key} reached the configured budget or has unexpected units.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("environment", choices=["preview", "production"], default="preview", nargs="?")
+    parser.add_argument("--check", action="store_true", help="Check the live account and budget only.")
+    args = parser.parse_args()
+    plan = read_json("freetier", "get-account-plan-state")
+    if (plan.get("accountPlanType"), plan.get("accountPlanStatus")) != ("FREE", "ACTIVE"):
+        raise SystemExit("Deployment stopped: AWS Free account plan must be active.")
+    budget = read_json("budgets", "describe-budget", "--account-id", plan["accountId"], "--budget-name", BUDGET)
+    check_budget(budget["Budget"])
+    print("Verified the active AWS Free account plan and monthly budget.", flush=True)
+    if args.check:
+        return
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run(aws("amplifygen3", "app", "get", "--app", APP), cwd=root, check=True)
+    with tempfile.TemporaryDirectory() as artifact:
+        shutil.copy2(root / "docs/index.html", artifact)
+        shutil.copytree(root / "docs/assets", Path(artifact) / "assets")
+        subprocess.run(aws("amplifygen3", "deploy", "--app", APP, "--env", args.environment,
+                           "--prebuilt", artifact), cwd=root, check=True)
+
+
+if __name__ == "__main__":
+    main()
