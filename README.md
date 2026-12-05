@@ -75,6 +75,14 @@ The public form asks adults for an email address for the return announcement. Th
 
 Run `npm ci`, install the test browser with `npx playwright install chromium`, and run `npm test`. To use an installed Chrome instead, set `CHROME_PATH` to its executable. The suite uses local page files and fictional form submissions.
 
+## Optional Amplify placeholder
+
+The AWS Amplify Gen 3 app is `robotutor-site` in `us-west-2`. Its preview serves the same HTML, images, fonts, scripts and film as the public page. The form uses the existing Cloudflare Worker, whose origin allowlist includes the production domain.
+
+Run `tools/deploy-placeholder --check` to verify the live AWS Free account plan and the account-wide monthly budget. Run `tools/deploy-placeholder preview` to publish the page and its assets. The same command with `production` publishes to the production environment.
+
+The command stops before uploading when the Free plan is inactive, the budget is unavailable or exceeds $5, or AWS reports actual or forecast spending at the budget threshold. AWS billing data can lag usage. This check covers deployments through this command.
+
 ## The film
 
 The page plays the finished private tutor film, cut 15 (59.75 s; Cameron declared it finished and asked for it to
