@@ -127,6 +127,12 @@ p {
 	height: auto;
 	overflow: visible;
 }
+.workspace-entry a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	font-weight: 700;
+}
 .logo text {
 	font-family: 'Nunito', sans-serif;
 }
